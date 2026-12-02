@@ -872,7 +872,10 @@ test('the page loads what it needs, and nothing leaves the device', function () 
   });
   assert.ok(page.indexOf('data-mim-storage="mim.wage.v1"') !== -1);
   assert.ok(page.indexOf('data-mim-footer') !== -1);
-  assert.ok(!/https?:\/\/(?!moneyinmotion\.org)/.test(page.replace(/<meta[^>]*>/g, '')), 'no outside addresses in the page');
+  // The one outside address allowed is the Google Analytics tag Jonathan approved on 2 December 2026.
+  var GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-F6D6XNLPLN"></script>';
+  assert.equal(page.split(GA).length - 1, 1, 'the Google Analytics tag, once');
+  assert.ok(!/https?:\/\/(?!moneyinmotion\.org)/.test(page.replace(/<meta[^>]*>/g, '').replace(GA, '')), 'no other outside addresses in the page');
   var code = ['logic.js', 'app.js'].map(function (f) { return fs.readFileSync(path.join(ROOT, 'steady-wage', f), 'utf8'); }).join('\n');
   assert.ok(code.indexOf("STORAGE_KEY = 'mim.wage.v1'") !== -1);
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|WebSocket/.test(code), 'the only request is the shared email form');

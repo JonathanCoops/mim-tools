@@ -176,13 +176,13 @@ Pay Yourself a Steady Wage follows Jonathan's own method from the self-employed 
 
 ### PRIVACY
 
-No analytics, no cookies, nothing sent anywhere except the optional email form. Any saved answers use localStorage wrapped in try/catch, with a "Clear my answers" link.
+Nothing a person types is sent anywhere except the optional email form. The one exception to "no analytics, no cookies" is the Google Analytics tag: google Analytics 4 (tag `G-F6D6XNLPLN`, the same property as moneyinmotion.org) is in the `<head>` of every page, approved by Jonathan on 2 December 2026, so Google can count visits. It sets Google's own analytics cookies and sees the page address, not anything typed into a tool. Any saved answers use localStorage wrapped in try/catch, with a "Clear my answers" link.
 
 Footer on every page: "Educational tools, not financial advice. Your numbers stay on your device. We don't store or see them." plus links to the app and website.
 
 How this site keeps to it:
 
 - The only data that ever leaves the device is the optional email sign-up: the email address, first name (if given), the tool's name, the quiz result (quiz only), the consent wording shown and the page's path. It goes, with no cookies, to Money in Motion's sign-up script, which does two things with it and nothing else: keeps a row in a private Money in Motion Google Sheet as the record that the person agreed, and adds them to MailerLite.
-- Nothing else is stored or sent: no answers, figures, debts, plans or gift lists. There are still no cookies and no analytics.
+- Nothing else is stored or sent: no answers, figures, debts, plans or gift lists. Apart from the Google Analytics visit count above, there are no cookies.
 - The PDF library is fetched from jsDelivr only when someone taps "Download", with no referrer. Nothing about the person is sent with that request, and the PDF is made on their device.
 - Videos and other sites are linked, never embedded.

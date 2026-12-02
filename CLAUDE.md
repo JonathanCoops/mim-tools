@@ -24,7 +24,7 @@ Nothing about payments is built in this repo. The tools are free and take no mon
 - Run all six test suites before pushing. The commands are in `HANDOVER.md` under Testing.
 - The repo is public. No secrets, API keys or personal data, ever. The MailerLite key lives only in the Apps Script's Script Properties.
 - Every link and setting lives in `assets/config.js`. Each tool's words live in its own `content.js`.
-- Nothing a person types leaves their device except the optional email sign-up. No analytics and no cookies unless Jonathan agrees and the privacy page says so.
+- Nothing a person types leaves their device except the optional email sign-up. No analytics and no cookies unless Jonathan agrees and the privacy page says so. The one exception so far is the Google Analytics 4 tag in every page's `<head>` (approved 2 December 2026).
 - When something is built, changed or decided, record it in `HANDOVER.md` in the same pull request, so the next session knows.
 - The main website, moneyinmotion.org (including /start, /app and /privacy), is a Framer project, not this repo. Edit it through the Framer connector, which works in cloud and web sessions too (it replaced the local `npx @framer/agent` route on 3 November 2026). Edits land unpublished on the project's `main`, with no branch, so:
   - **Never publish.** Jonathan checks every change in Framer and publishes it himself.
