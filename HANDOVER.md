@@ -30,7 +30,7 @@ They were built in October 2026 with one-off Claude cloud-session credit, in thi
 
 ## Decisions made during the build (keep these)
 
-- **Privacy:** nothing is stored or sent except the optional email form, which goes to a private Money in Motion Google Sheet (as the consent record) and to MailerLite, and nowhere else. Answers stay in the person's browser, with a "Clear my data" link. There are no analytics or cookies. This matches the app's "no data selling" promise.
+- **Privacy:** nothing is stored or sent except the optional email form, which goes to a private Money in Motion Google Sheet (as the consent record) and to MailerLite, and nowhere else. Answers stay in the person's browser, with a "Clear my data" link. Apart from the Google Analytics tag added on 2 December 2026 (page visits only), there are no analytics or cookies. This matches the app's "no data selling" promise.
 - **Email never gates anything.** Results and PDFs show before any sign-up.
 - **Videos link to YouTube**, which opens for everyone without a login, and are not embedded. All ten step links are in `assets/config.js` and were confirmed public on 15 October 2026.
 - **Step 6 was corrected on 15 October 2026:** the yearly overpayment allowance "isn't always 10%". This matches Jonathan's 16 September video "Mortgage Overpayment Allowance UK: It Isn't 10%", which Step 6 now links to.
@@ -180,7 +180,7 @@ Done by 3 November 2026: test sign-ups from every tool, the homepage link to the
 **Claude**
 1. Revisit pointing MiMForm.tsx at the front door (parked on 15 October 2026 for a few weeks, so due now).
 2. Write launch content: a TikTok media pack for each tool. Christmas Without Debt is under way (first media pack drafted 19 October 2026, in Drive).
-3. Optional: a cookie-free visit counter (for example GoatCounter). This needs Jonathan's OK and a line on the privacy page.
+3. Done differently on 2 December 2026: Google Analytics 4 instead of a cookie-free counter (see Changes). Still to do: a line on moneyinmotion.org/privacy saying the tools use Google Analytics cookies, and decide whether a cookie banner is needed.
 4. Email the 3 people in the old "Leads - Free Christmas Savings Tracker" group about the new Christmas planner.
 5. Pay Yourself a Steady Wage launch: add it to moneyinmotion.org/start if Jonathan wants it there (Framer, small text change), and write a TikTok media pack. The carousel going out on 23, 26 and 28 November 2026 is the natural place to point to it. Both were offered on 19 November 2026 and are waiting on his answer.
 6. Scripture in italics on the other four tools, if Jonathan wants it (asked on 19 November 2026). Saving for Mission and Christmas show verses in their own block, so that's a style change. The quiz and the debt planner weave the verse into a sentence, so each line needs splitting the way `steady-wage/content.js` does it.
@@ -214,6 +214,8 @@ Work on a branch and open a pull request. Several cloud sessions editing `assets
 ## Changes since launch
 
 Newest first. Each one went through a pull request on this repo unless it says otherwise.
+
+- **2 December 2026: Google Analytics 4 tag on every page.** Search Console showed Google sending searchers to `/debt-planner/`, `/christmas/`, `/saving-for-mission/` and `/steady-wage/`, but GA4 couldn't see the visits. Jonathan approved the tag in the 1 December data-source audit. The standard `gtag.js` snippet for `G-F6D6XNLPLN` (GA4 property 548159758, stream "MiM Website", the same as moneyinmotion.org) sits right after the viewport meta in all six pages, so tools traffic shows in the same reports under hostname tools.moneyinmotion.org. The Steady Wage test that bans outside addresses now allows that one tag and checks it's there once. Still to do: the privacy page line (see To do).
 
 - **19 November 2026: Pay Yourself a Steady Wage** (new tool, `steady-wage/`). For income that goes up and down: a steady wage from the last 12 months, a holding pot sized to the person's own leanest stretch, a quarterly pay review and a PDF. It follows Jonathan's self-employed videos and the 18 November carousel, and the rules were tested on made-up years of income first. It was first built as "Steady Wage Planner" and renamed the same day, when the results were also reordered and the tips added after Jonathan's first look. The pot's cushion was then trimmed from the leanest stretch + 3 months to + 2, a tick for a full emergency fund was added (which trims it to + 1), and so was a way in for someone just starting out with no income to go on. The home page has a fifth card, `config.js` has a `steadyWage` block and `links.hmrcTaxEstimate`, and the front door's `TOOLS` list has `steady-wage` (it needs redeploying: see To do). It was merged and went live the same day (JonathanCoops/mim-tools#19). The full write-up is under "Pay Yourself a Steady Wage" above.
 
